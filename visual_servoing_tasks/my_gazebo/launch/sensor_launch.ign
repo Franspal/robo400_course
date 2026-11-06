@@ -1,0 +1,14 @@
+<?xml version='1.0'?>
+<ignition version='1.0'>
+  <env>
+    <name>IGN_GAZEBO_RESOURCE_PATH</name>
+    <value>/home/fp/ros2_ws/src/my_gazebo/models</value>
+  </env>
+  <executable name='sensor-world'>
+    <command>ign gazebo ../worlds/sensor_tutorial.sdf</command>
+  </executable>
+
+  <executable name='lidar_node'>
+    <command>ros2 run my_gazebo lidar_node</command>
+  </executable>
+</ignition>
