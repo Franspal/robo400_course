@@ -13,9 +13,9 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='fp',
-    maintainer_email='fp@todo.todo',
-    description='TODO: Package description',
+    maintainer='Frans Paloranta',
+    maintainer_email='frans.paloranta@tuni.fi',
+    description='Control scripts for turtlebot 3 robot',
     license='Apache-2.0',
     extras_require={
         'test': [
@@ -24,6 +24,9 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'goforward = tb3_control.ros2_goforward:main',
+            'goto_goal = tb3_control.gotogoal:main',
+            'follow_waypoints = tb3_control.follow_waypoints:main',
         ],
     },
 )
