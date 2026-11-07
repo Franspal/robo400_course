@@ -5,6 +5,7 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from geometry_msgs.msg import Point
 
 class FollowWaypoints(Node):
     def __init__(self):
@@ -12,6 +13,7 @@ class FollowWaypoints(Node):
         
         self.publisher_ = self.create_publisher(Twist, '/cmd_vel', 10)
         self.subscriber_ = self.create_subscription(Odometry, '/odom', self.odom_callback, 10)
+        self.error_pub_ = self.create_publisher(Point, '/control_error', 10)
         
         # Define the path by driving the robot manually and observing
         # the /odom topic.
@@ -92,6 +94,11 @@ class FollowWaypoints(Node):
         if move_cmd.angular.z > 2.0: move_cmd.angular.z = 2.0
         elif move_cmd.angular.z < -2.0: move_cmd.angular.z = -2.0
         
+        error_msg = Point()
+        error_msg.x = float(distance)
+        error_msg.y = float(heading_error)
+        self.error_pub_.publish(error_msg)
+        
         self.publisher_.publish(move_cmd)
 
     def control_loop_2(self):
@@ -126,7 +133,12 @@ class FollowWaypoints(Node):
 
         if move_cmd.angular.z > 2.0: move_cmd.angular.z = 2.0
         elif move_cmd.angular.z < -2.0: move_cmd.angular.z = -2.0
-        
+
+        error_msg = Point()
+        error_msg.x = float(distance)
+        error_msg.y = float(heading_error)
+        self.error_pub_.publish(error_msg)
+
         self.publisher_.publish(move_cmd)
 
     def stop_turtlebot(self):
