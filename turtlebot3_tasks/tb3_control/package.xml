@@ -3,9 +3,13 @@
 <package format="3">
   <name>tb3_control</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="fp@todo.todo">fp</maintainer>
+  <description>Control scripts for TurtleBot3 Waffle Pi motion control tasks</description>
+  <maintainer email="frans.paloranta@tuni.fi">Frans Paloranta</maintainer>
   <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
