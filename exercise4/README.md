@@ -30,7 +30,3 @@ ros2 launch exercise4_perception moving_object_tracking_rviz.launch.py \
 * `rate` (default: `1.0`)
 * `track_distance` (default: `0.25`)
 * `min_area` (default: `300`)
-
-### Notes
-
-* The Jupyter notebook is included in the repository for review.
